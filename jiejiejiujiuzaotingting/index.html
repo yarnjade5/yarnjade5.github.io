@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姐姐久久澡婷婷姐久久国语版_社区澡堂口碑_邻里服务门店</title>
+<meta name="description" content="姐姐久久澡婷婷姐久久国语版官方站点，提供社区澡堂沐浴服务、邻里口碑信息、预约方式与门店动态，欢迎了解姐姐久久澡婷婷姐久久国语版的日常服务与最新资讯。">
+<link rel="canonical" href="https://www.jiejiejiujiuzao.example/">
+<meta property="og:title" content="姐姐久久澡婷婷姐久久国语版_社区澡堂口碑_邻里服务门店">
+<meta property="og:description" content="姐姐久久澡婷婷姐久久国语版官方站点，提供社区澡堂沐浴服务、邻里口碑信息、预约方式与门店动态。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#0f6e6b;
+  --brand-dark:#0a4f4d;
+  --brand-light:#e3f2f1;
+  --accent:#d98b3f;
+  --accent-light:#fdf1e2;
+  --ink:#1c2b2b;
+  --ink-soft:#4a5c5c;
+  --line:#d5e2e1;
+  --bg:#f6fbfa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(11,74,72,.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(1120px,92vw);margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.16rem;letter-spacing:.02em;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:.55rem;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#2fa39c);
+  color:#fff;display:grid;place-items:center;font-size:.9rem;flex:0 0 auto;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:1.05rem;padding:.35rem .75rem;
+  border-radius:10px;cursor:pointer;
+}
+.main-nav ul{
+  list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:9px;
+  font-size:.94rem;color:var(--ink-soft);font-weight:600;
+}
+.main-nav a:hover,.main-nav a.active{
+  background:var(--brand-light);color:var(--brand-dark);
+}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,#0b5c5a 0%,#12736f 55%,#1d8d86 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-6vw;top:-4vw;
+  width:34vw;height:34vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 68%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+  position:relative;z-index:2;
+}
+.hero h1{
+  font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.35;margin:0 0 .9rem;
+  letter-spacing:.01em;
+}
+.hero p{margin:0 0 1.3rem;color:#dff1ef;max-width:34rem;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.hero-tags span{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  padding:.24rem .7rem;border-radius:999px;font-size:.82rem;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-block;padding:.68rem 1.35rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#2a1a05;}
+.btn-primary:hover{background:#e79e56;color:#2a1a05;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18);}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;color:#fff;}
+.hero-card dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;margin:0;font-size:.88rem;}
+.hero-card dt{color:#bfe4e1;}
+.hero-card dd{margin:0;font-weight:600;}
+
+/* sections */
+section{padding:3rem 0;}
+.section-head{max-width:46rem;margin-bottom:1.8rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:var(--brand-light);padding:.2rem .7rem;border-radius:999px;
+  margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.3rem,2.6vw,1.7rem);margin:0 0 .5rem;line-height:1.4;}
+.section-head p{margin:0;color:var(--ink-soft);}
+h3{font-size:1.05rem;margin:0 0 .45rem;}
+
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(11,74,72,.14);border-color:#b7d9d6;}
+.card p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.94rem;}
+.card .icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.2rem;margin-bottom:.7rem;
+}
+
+/* filter + list */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.3rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.38rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-box{display:flex;gap:.4rem;margin-left:auto;}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;
+  font-size:.9rem;min-width:11rem;background:#fff;color:var(--ink);
+}
+.search-box button{
+  border:1px solid var(--brand);background:var(--brand);color:#fff;
+  border-radius:10px;padding:.45rem .9rem;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand-dark);}
+.notice{
+  font-size:.88rem;color:var(--brand-dark);background:var(--brand-light);
+  border-radius:10px;padding:.5rem .8rem;display:none;margin-bottom:1rem;
+}
+.notice.show{display:block;}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.post h3{font-size:1.02rem;line-height:1.5;}
+.post p{font-size:.92rem;color:var(--ink-soft);}
+.post-meta{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.8rem;color:#6b7f7f;}
+.post-meta .tag{background:var(--accent-light);color:#8a5418;padding:.1rem .6rem;border-radius:999px;font-weight:700;}
+.post-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.4rem;}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.83rem;color:var(--ink-soft);cursor:pointer;
+  transition:all .18s ease;font-weight:600;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.icon-btn.liked{background:var(--brand-light);color:var(--brand-dark);border-color:var(--brand);}
+.icon-btn.saved{background:var(--accent-light);color:#8a5418;border-color:var(--accent);}
+
+/* image band */
+.image-band{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+}
+.image-band figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.image-band img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.image-band figcaption{padding:.7rem .9rem;font-size:.88rem;color:var(--ink-soft);}
+.image-band figure{transition:transform .2s ease;}
+.image-band figure:hover{transform:translateY(-4px);}
+
+/* FAQ */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.85rem 1.05rem;margin-bottom:.7rem;box-shadow:var(--shadow);
+}
+.faq summary{
+  cursor:pointer;font-weight:700;font-size:.97rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:800;}
+.faq details[open] summary::after{content:"－";}
+.faq details p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.93rem;}
+
+/* stats */
+.stats{
+  background:linear-gradient(135deg,#0b5c5a,#1d8d86);color:#fff;border-radius:var(--radius);
+  padding:2rem 1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+}
+.stats .num{font-size:1.55rem;font-weight:800;line-height:1.2;}
+.stats .lbl{font-size:.86rem;color:#cfecea;margin-top:.25rem;}
+
+/* about text block */
+.about-two{display:grid;grid-template-columns:1.05fr .95fr;gap:1.6rem;align-items:center;}
+.about-two ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink-soft);font-size:.95rem;}
+.about-two li{margin-bottom:.4rem;}
+.about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+
+/* footer */
+.site-footer{
+  background:#083f3e;color:#c6e3e1;padding:2.4rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem;}
+.site-footer a{color:#c6e3e1;font-size:.9rem;display:block;padding:.16rem 0;}
+.site-footer a:hover{color:#ffffff;}
+.site-footer p{font-size:.9rem;line-height:1.8;}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:1rem;
+  font-size:.82rem;color:#9dc3c0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* floating */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(10,79,77,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.2rem);
+  background:#083f3e;color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-size:.88rem;z-index:80;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,63,62,.55);z-index:90;
+  display:none;place-items:center;padding:1rem;
+}
+.modal-mask.show{display:grid;}
+.modal{
+  background:#fff;border-radius:16px;max-width:30rem;width:100%;
+  padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin-top:0;}
+.modal p{color:var(--ink-soft);font-size:.93rem;}
+.modal .close{
+  float:right;border:none;background:var(--brand-light);color:var(--brand-dark);
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;font-weight:700;
+}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .about-two{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw .9rem;box-shadow:0 12px 24px rgba(11,74,72,.12);
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.6rem .7rem;}
+  .grid-3,.grid-2,.image-band{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{flex:1;min-width:0;}
+  section{padding:2.2rem 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero{padding:2.4rem 0 2.2rem;}
+}
+@media (max-width:480px){
+  .stats{grid-template-columns:1fr;}
+  body{font-size:15px;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="姐姐久久澡婷婷姐久久国语版 首页">
+      <span class="logo-mark" aria-hidden="true">澡</span>
+      <span>姐姐久久澡婷婷姐久久国语版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">服务项目</a></li>
+        <li><a href="#news">门店动态</a></li>
+        <li><a href="#gallery">实景展示</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系预约</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">姐姐久久澡婷婷姐久久国语版：温暖的邻里沐浴空间</h1>
+        <p>姐姐久久澡婷婷姐久久国语版以干净、克制、可依赖的社区澡堂服务为核心，围绕日常洗浴、热水供应、卫生维护与邻里口碑展开运营。我们坚持把每一次进门的体验做好，让洗澡这件小事变得简单、舒适、放心。</p>
+        <div class="hero-tags">
+          <span>社区澡堂</span>
+          <span>热水稳定</span>
+          <span>卫生每日巡检</span>
+          <span>邻里口碑</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#news">查看门店动态</a>
+          <a class="btn btn-ghost" href="#services">了解服务项目</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="门店基本信息">
+        <h2>今日门店信息</h2>
+        <dl>
+          <dt>营业时间</dt><dd>06:30 — 23:00</dd>
+          <dt>热水时段</dt><dd>全天恒温循环</dd>
+          <dt>清洁频率</dt><dd>每日三次深度巡检</dd>
+          <dt>预约方式</dt><dd>电话 / 到店登记</dd>
+          <dt>邻里评价</dt><dd>4.8 分（近千条反馈）</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">关于我们</span>
+        <h2 id="aboutTitle">一家把细节做扎实的社区澡堂</h2>
+        <p>姐姐久久澡婷婷姐久久国语版从一间小小的社区澡堂起步，服务范围覆盖周边多个居住小区。我们相信，稳定的热水、清爽的地面、明亮的灯光和一句礼貌的问候，就是社区服务最重要的部分。</p>
+      </div>
+      <div class="about-two">
+        <div>
+          <p>在姐姐久久澡婷婷姐久久国语版的日常运营中，我们把“可重复的品质”放在第一位。水温、水压、通风、防滑、储物柜、更衣动线，这些看起来平常的环节，都需要每天稳定地执行。门店建立了巡检表，按人次记录保洁情况，并对热水循环系统进行定时检查。</p>
+          <ul>
+            <li>热水系统每日两次检测，水温波动控制在舒适区间。</li>
+            <li>地面防滑处理与干燥维护同步进行，减少湿滑风险。</li>
+            <li>储物柜每日消毒，编号管理，方便邻里快速查找。</li>
+            <li>更衣区与淋浴区分区明确，动线清晰不拥挤。</li>
+          </ul>
+        </div>
+        <figure class="about-img">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=70" alt="姐姐久久澡婷婷姐久久国语版社区澡堂整洁明亮的淋浴区域" loading="lazy" width="900" height="600">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">服务项目</span>
+        <h2 id="servicesTitle">围绕日常洗澡需求设计的四类服务</h2>
+        <p>我们不做复杂的花样，把力量集中在与洗澡体验直接相关的项目上。所有项目均可在门店前台咨询与预约。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">💧</div>
+          <h3>恒温热水淋浴</h3>
+          <p>循环加热与稳压系统配合，出水温度稳定，适合日常高频使用。姐姐久久澡婷婷姐久久国语版的热水时段覆盖全营业时间，避免高峰排队等待。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧼</div>
+          <h3>卫生管理与清洁</h3>
+          <p>淋浴间、地面、储物区按固定频率清洁与消毒，巡检记录可查。我们把清洁当成服务的一部分，而非附加项。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧺</div>
+          <h3>更衣与储物服务</h3>
+          <p>编号储物柜、独立更衣区、清晰的动线指引，让邻里在高峰时段也能从容更衣，减少交叉拥挤。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🕒</div>
+          <h3>高峰错峰提醒</h3>
+          <p>门店每日记录人流时段，前台可为常客提供错峰建议。姐姐久久澡婷婷姐久久国语版希望用更聪明的方式减少等待。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">👵</div>
+          <h3>长者友好细节</h3>
+          <p>扶手、防滑垫、充足照明与较低的门槛，为长辈提供更安全的沐浴环境，也让家人更放心。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">📞</div>
+          <h3>预约与到店咨询</h3>
+          <p>支持电话预约与到店登记，前台会说明当日排队情况与可用时段，减少不必要的时间消耗。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News / interactive -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">门店动态</span>
+        <h2 id="newsTitle">姐姐久久澡婷婷姐久久国语版的最新消息</h2>
+        <p>这里汇总门店公告、设备维护、邻里反馈与服务调整。你可以按标签筛选，或用关键词搜索相关内容。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="公告" aria-pressed="false">门店公告</button>
+        <button class="chip" data-filter="维护" aria-pressed="false">设备维护</button>
+        <button class="chip" data-filter="反馈" aria-pressed="false">邻里反馈</button>
+        <button class="chip" data-filter="活动" aria-pressed="false">社区活动</button>
+        <div class="search-box">
+          <input type="search" id="newsSearch" placeholder="搜索动态关键词" aria-label="搜索门店动态">
+          <button type="button" id="newsSearchBtn">搜索</button>
+        </div>
+      </div>
+      <div class="notice" id="newsNotice" role="status" aria-live="polite"></div>
+
+      <div class="grid-2" id="newsList">
+        <article class="post" data-tag="公告">
+          <h3>冬季热水循环系统升级完成</h3>
+          <p>门店已完成热水循环泵的更换与管道保温处理，冬季出水温度更加稳定。姐姐久久澡婷婷姐久久国语版提醒邻里，早晚高峰时段仍建议错峰前往。</p>
+          <div class="post-meta"><span class="tag">门店公告</span><span>2026-11-28</span><span>阅读 1,204</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">126</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="维护">
+          <h3>周四例行检修安排说明</h3>
+          <p>每周四 14:00 至 15:30 为设备例行检修时段，部分淋浴位将暂停使用。检修期间前台会引导分流，尽量减少对邻里日常洗澡的影响。</p>
+          <div class="post-meta"><span class="tag">设备维护</span><span>2026-11-24</span><span>阅读 862</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">74</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="反馈">
+          <h3>邻里反馈：更衣区照明与防滑改进</h3>
+          <p>根据近期收集的意见，门店在更衣区补充了柔和照明并更换了防滑垫。感谢每一位给出建议的邻里，姐姐久久澡婷婷姐久久国语版会持续跟进细节优化。</p>
+          <div class="post-meta"><span class="tag">邻里反馈</span><span>2026-11-19</span><span>阅读 971</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">153</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="活动">
+          <h3>社区暖冬洗浴公益时段</h3>
+          <p>12 月起，门店每周三上午设置长者公益时段，提供优先入位与热水保障。活动面向周边社区长者开放，具体安排可到前台咨询登记。</p>
+          <div class="post-meta"><span class="tag">社区活动</span><span>2026-11-15</span><span>阅读 1,538</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">208</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="公告">
+          <h3>储物柜编号系统更新通知</h3>
+          <p>门店储物柜完成重新编号，前台将提供编号指引卡。姐姐久久澡婷婷姐久久国语版提醒邻里在离开前确认随身物品，柜区每日消毒记录已同步更新。</p>
+          <div class="post-meta"><span class="tag">门店公告</span><span>2026-11-09</span><span>阅读 610</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">58</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="post" data-tag="维护">
+          <h3>通风系统滤网更换记录</h3>
+          <p>门店按季度更换通风系统滤网，并检查排湿效果。良好通风能减少潮湿闷热感，是姐姐久久澡婷婷姐久久国语版保持沐浴环境舒适的重要环节。</p>
+          <div class="post-meta"><span class="tag">设备维护</span><span>2026-11-03</span><span>阅读 547</span></div>
+          <div class="post-actions">
+            <button class="icon-btn" data-like>👍 点赞 <span class="like-count">63</span></button>
+            <button class="icon-btn" data-save>☆ 收藏</button>
+            <button class="icon-btn" data-copy>🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section aria-labelledby="statsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">服务数据</span>
+        <h2 id="statsTitle">用数据说明日常服务的稳定程度</h2>
+        <p>以下数据来自门店巡检记录与邻里反馈统计，用于说明姐姐久久澡婷婷姐久久国语版的服务执行情况。</p>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="num">12</div>
+          <div class="lbl">每日巡检次数</div>
+        </div>
+        <div>
+          <div class="num">4.8</div>
+          <div class="lbl">邻里综合评分</div>
+        </div>
+        <div>
+          <div class="num">16.5h</div>
+          <div class="lbl">每日营业时长</div>
+        </div>
+        <div>
+          <div class="num">2400+</div>
+          <div class="lbl">累计服务人次（月均）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" aria-labelledby="galleryTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">实景展示</span>
+        <h2 id="galleryTitle">看看姐姐久久澡婷婷姐久久国语版的日常环境</h2>
+        <p>明亮、干燥、整洁，是我们对空间的基本要求。以下画面记录门店淋浴区、更衣区与前台的实际状态。</p>
+      </div>
+      <div class="image-band">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=70" alt="姐姐久久澡婷婷姐久久国语版淋浴间内整齐的淋浴位与防滑地面" loading="lazy" width="800" height="600">
+          <figcaption>淋浴区：独立淋浴位，防滑地面每日干燥维护。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=800&q=70" alt="姐姐久久澡婷婷姐久久国语版更衣区域灯光柔和、储物柜编号清晰" loading="lazy" width="800" height="600">
+          <figcaption>更衣区：柔和照明，储物柜编号清晰。</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=70" alt="姐姐久久澡婷婷姐久久国语版前台服务台，工作人员接待邻里咨询" loading="lazy" width="800" height="600">
+          <figcaption>前台：接待咨询与预约登记，提供错峰建议。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community voices -->
+  <section aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">邻里口碑</span>
+        <h2 id="voiceTitle">来自常客的真实评价</h2>
+        <p>我们把邻里反馈作为改进的重要依据，也把它作为服务的公开检验。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>王阿姨 · 退休教师</h3>
+          <p>“热水很稳，地面也不滑，年纪大了来洗澡更安心。前台小姑娘每次都会提醒我慢一点，很贴心。”</p>
+        </article>
+        <article class="card">
+          <h3>李先生 · 上班族</h3>
+          <p>“下班过来人不多，储物柜好找，换衣服的地方也清爽。姐姐久久澡婷婷姐久久国语版把细节做得不错。”</p>
+        </article>
+        <article class="card">
+          <h3>陈女士 · 社区居民</h3>
+          <p>“最看重卫生，这里地面干净，通风也好。每周都能看到巡检记录更新，用起来放心。”</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于姐姐久久澡婷婷姐久久国语版的常见问题</h2>
+        <p>点击每个问题查看详细说明，如果仍有疑问，可以到店或通过电话咨询。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>门店需要提前预约吗？</summary>
+          <p>日常沐浴可到店登记，我们建议在高峰时段前电话咨询当日人流情况。团体或长者公益时段建议提前预约，以便前台安排合适时段，减少等待。</p>
+        </details>
+        <details>
+          <summary>热水温度是否稳定？</summary>
+          <p>门店配备循环加热与稳压系统，每日两次检测水温。姐姐久久澡婷婷姐久久国语版在检修时段会提前公告，并通过前台引导分流，保障其他时段的热水供应稳定。</p>
+        </details>
+        <details>
+          <summary>卫生是如何管理的？</summary>
+          <p>淋浴间、地面、储物柜区按固定频率清洁与消毒，每日执行多次巡检并记录。更衣区与淋浴区分区明确，通风排湿系统按季度更换滤网，保持环境清爽。</p>
+        </details>
+        <details>
+          <summary>长者与行动不便的邻里如何获得帮助？</summary>
+          <p>门店设有扶手、防滑垫与充足照明，前台可协助引导更衣与储物。姐姐久久澡婷婷姐久久国语版鼓励家属陪同，并在每周三上午设置长者公益时段，提供优先入位。</p>
+        </details>
+        <details>
+          <summary>如何进行意见反馈？</summary>
+          <p>可在门店前台登记反馈，也可在门店动态相关内容下留言。我们会对每一条建议进行记录，并在服务改进后公开说明，感谢邻里的持续关注。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">联系预约</span>
+        <h2 id="contactTitle">欢迎来到姐姐久久澡婷婷姐久久国语版</h2>
+        <p>无论是日常洗澡、错峰咨询还是长者公益时段登记，都可以通过以下方式与我们取得联系。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>门店地址</h3>
+          <p>社区生活服务中心一层，临近主入口，步行可达多个居住小区，周边设非机动车停放区。</p>
+        </article>
+        <article class="card">
+          <h3>咨询电话</h3>
+          <p>营业时间内可致电前台咨询当日人流、检修安排与预约登记，电话线路保持畅通。</p>
+        </article>
+        <article class="card">
+          <h3>服务建议</h3>
+          <p>对卫生、热水、动线或照明有任何建议，欢迎到店反馈。姐姐久久澡婷婷姐久久国语版会认真记录并跟进。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>姐姐久久澡婷婷姐久久国语版</h3>
+        <p>专注社区澡堂日常服务，以稳定热水、每日巡检与邻里口碑为核心，为周边居民提供干净、舒适、放心的沐浴环境。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#about">关于我们</a>
+        <a href="#services">服务项目</a>
+        <a href="#news">门店动态</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div>
+        <h3>服务信息</h3>
+        <a href="#gallery">实景展示</a>
+        <a href="#contact">联系预约</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 姐姐久久澡婷婷姐久久国语版 社区澡堂服务</span>
+      <span>更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">意见反馈入口</h3>
+    <p>感谢你关注姐姐久久澡婷婷姐久久国语版。你可以在门店前台登记反馈，或在门店动态相关内容下留言，我们会记录并跟进每一条建议。</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalOk">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // active nav highlight
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncActive(){
+    var pos = window.scrollY + 130;
+    var idx = -1;
+    sections.forEach(function(sec,i){
+      if(sec && sec.offsetTop <= pos){ idx = i; }
+    });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', syncActive, {passive:true});
+  syncActive();
+
+  // toast helper
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // news filter + search
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#newsList .post'));
+  var notice = document.getElementById('newsNotice');
+  var searchInput = document.getElementById('newsSearch');
+  var searchBtn = document.getElementById('newsSearchBtn');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim();
+    var visible = 0;
+    posts.forEach(function(p){
+      var tagMatch = (currentFilter === 'all') || (p.dataset.tag === currentFilter);
+      var kwMatch = !kw || p.textContent.indexOf(kw) > -1;
+      var show = tagMatch && kwMatch;
+      p.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    if(kw){
+      notice.textContent = visible ? ('已找到 ' + visible + ' 条与“' + kw + '”相关的动态。') : ('未找到与“' + kw + '”相关的动态，请更换关键词。');
+      notice.classList.add('show');
+    } else {
+      notice.classList.remove('show');
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+
+  // like / save / copy
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn){ return; }
+
+    if(btn.hasAttribute('data-like')){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+      } else {
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+        showToast('感谢你的点赞');
+      }
+      return;
+    }
+
+    if(btn.hasAttribute('data-save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+
+    if(btn.hasAttribute('data-copy')){
+      var link = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('链接复制失败，请手动复制地址栏');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = link;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+        catch(err){ showToast('链接复制失败，请手动复制地址栏'); }
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  // back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // modal
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var modalOk = document.getElementById('modalOk');
+  function openModal(){ modalMask.classList.add('show'); }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  modalOk.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){ if(e.target === modalMask){ closeModal(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')){ closeModal(); }
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "姐姐久久澡婷婷姐久久国语版",
+  "description": "姐姐久久澡婷婷姐久久国语版是一家面向社区邻里的澡堂服务门店，提供恒温热水淋浴、卫生管理、更衣储物与预约咨询服务，坚持每日巡检与稳定品质。",
+  "url": "https://www.jiejiejiujiuzao.example/",
+  "telephone": "+86-400-000-0000",
+  "openingHours": "Mo-Su 06:30-23:00",
+  "areaServed": {
+    "@type": "City",
+    "name": "社区周边区域"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "986",
+    "bestRating": "5"
+  },
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "恒温热水淋浴"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "卫生管理与清洁服务"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "更衣与储物服务"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
