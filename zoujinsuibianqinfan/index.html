@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>随便侵饭npc无法反抗的世界_NPC自由互动模拟世界_沉浸式角色结伴沙盒</title>
+<meta name="description" content="随便侵饭npc无法反抗的世界：一款以NPC自由互动为核心的角色结伴沙盒，包含沉浸式世界地图、自主行为NPC、剧情分支与玩家共创内容，开启可自定义的互动体验。">
+<meta name="keywords" content="随便侵饭npc无法反抗的世界,NPC自由互动模拟世界,沉浸式角色结伴沙盒">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#16342e">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f766e;
+  --brand-dark:#0b4f4a;
+  --brand-light:#e6f4f1;
+  --accent:#c2410c;
+  --accent-soft:#fdece2;
+  --ink:#1b2422;
+  --ink-soft:#4a5a56;
+  --line:#d5e2df;
+  --paper:#f7fbfa;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,60,54,.10);
+  --shadow-lg:0 16px 44px rgba(15,60,54,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;letter-spacing:.01em}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem)}
+h2{font-size:clamp(1.35rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7em 1.2em;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,251,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:clamp(.95rem,2.2vw,1.12rem);
+  color:var(--brand-dark);letter-spacing:.02em;
+}
+.logo-mark{
+  width:34px;height:34px;flex:0 0 34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#2fa899);
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 4px 14px rgba(15,118,110,.35);
+}
+.nav-toggle{
+  display:none;background:var(--white);border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .7rem;cursor:pointer;color:var(--brand-dark);
+  font-size:.9rem;font-weight:600;
+}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.5rem .78rem;border-radius:9px;font-size:.92rem;
+  color:var(--ink-soft);font-weight:600;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark)}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 520px at 12% -10%,#d7efea 0%,transparent 60%),
+             radial-gradient(900px 500px at 95% 10%,#fdeadf 0%,transparent 55%),
+             linear-gradient(180deg,#f7fbfa,#eef6f4);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--white);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:.8rem;font-weight:700;
+  padding:.34rem .8rem;border-radius:999px;margin-bottom:1rem;
+  box-shadow:var(--shadow);
+}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero-lead{font-size:clamp(1rem,1.9vw,1.12rem);color:var(--ink-soft);max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  padding:.78rem 1.5rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(15,118,110,.32)}
+.btn-primary:hover{background:var(--brand-dark);box-shadow:0 10px 28px rgba(15,118,110,.42)}
+.btn-ghost{background:var(--white);color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-light)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.7rem);color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.82rem;color:var(--ink-soft)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:20px;box-shadow:var(--shadow-lg);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:-6px;bottom:18px;background:var(--white);
+  border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;color:var(--brand-dark);
+  border:1px solid var(--line);
+}
+.hero-badge span{font-weight:500;color:var(--ink-soft);font-size:.76rem;display:block}
+
+/* Sections */
+section{padding:clamp(2.4rem,5.5vw,4.4rem) 0}
+.section-head{max-width:64ch;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;
+}
+.section-head p{color:var(--ink-soft);margin:0}
+.bg-white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--white);color:var(--ink-soft);font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active,.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;align-items:center;gap:.5rem;background:var(--white);border:1px solid var(--line);border-radius:11px;padding:.4rem .8rem;min-width:min(280px,100%)}
+.search-box input{border:0;background:transparent;font-size:.92rem;outline:none;width:100%;color:var(--ink);padding:.2rem 0}
+.search-box svg{flex:0 0 16px;color:var(--ink-soft)}
+.result-count{font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem}
+.empty{
+  display:none;padding:2rem;text-align:center;color:var(--ink-soft);
+  background:var(--brand-light);border-radius:var(--radius);font-size:.92rem;
+}
+.empty.show{display:block}
+
+/* cards grid */
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#bfd9d4}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8f2f0}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(11,79,74,.88);color:#fff;
+  font-size:.72rem;font-weight:700;padding:.24rem .62rem;border-radius:6px;letter-spacing:.04em;
+}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{margin-bottom:.45rem;font-size:1.06rem}
+.card-body p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.9rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:.75rem}
+.card-actions{display:flex;gap:.4rem;align-items:center}
+.act{
+  display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--line);
+  border-radius:8px;padding:.28rem .55rem;font-size:.78rem;color:var(--ink-soft);cursor:pointer;
+  transition:all .18s;font-weight:600;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.act.liked{background:var(--accent-soft);border-color:#f0bfa4;color:var(--accent)}
+.act.saved{background:var(--brand-light);border-color:#9fd2c9;color:var(--brand-dark)}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.feature-list{list-style:none;padding:0;margin:1.2rem 0 0}
+.feature-list li{display:flex;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.93rem;color:var(--ink-soft)}
+.feature-list li b{color:var(--ink)}
+.feature-list li::before{content:"◆";color:var(--brand);font-size:.7rem;line-height:2.1}
+
+/* steps */
+.steps{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.2rem;position:relative;transition:border-color .2s,box-shadow .2s;
+}
+.step:hover{border-color:#a9d6ce;box-shadow:var(--shadow)}
+.step-no{
+  width:36px;height:36px;border-radius:10px;background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-weight:800;margin-bottom:.8rem;font-size:.95rem;
+}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{font-size:.88rem;color:var(--ink-soft);margin:0}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-size:.97rem;font-weight:700;color:var(--ink);
+}
+.faq-q:hover{color:var(--brand-dark);background:var(--brand-light)}
+.faq-q .sign{color:var(--brand);font-size:1.15rem;font-weight:800;transition:transform .25s;flex:0 0 auto}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1.05rem}
+.faq-a p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* comments */
+.comments{display:grid;gap:1rem;max-width:900px;margin:0 auto}
+.comment{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;display:flex;gap:.85rem}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;background:linear-gradient(135deg,#2fa899,#0f766e);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.comment-body{flex:1;min-width:0}
+.comment-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline;margin-bottom:.25rem}
+.comment-head b{font-size:.92rem}
+.comment-head time{font-size:.75rem;color:var(--ink-soft)}
+.comment-body p{font-size:.9rem;color:var(--ink-soft);margin:0 0 .5rem}
+.comment-tools{display:flex;gap:.5rem;flex-wrap:wrap}
+.more-comments{margin-top:1rem;text-align:center}
+.hidden-comment{display:none}
+
+/* newsletter / cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),#137a72 60%,#1a9b8e);
+  color:#fff;border-radius:20px;padding:clamp(1.7rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band p{color:rgba(255,255,255,.86);margin-bottom:0}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:180px;padding:.8rem 1rem;border-radius:11px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.92rem;outline:none;
+}
+.cta-form input::placeholder{color:rgba(255,255,255,.66)}
+.cta-form input:focus{background:#fff;color:var(--ink)}
+.cta-form button{background:#fff;color:var(--brand-dark);border:0;border-radius:11px;padding:.8rem 1.4rem;font-weight:800;cursor:pointer;font-size:.92rem;transition:transform .18s}
+.cta-form button:hover{transform:translateY(-2px)}
+
+/* footer */
+.site-footer{background:#123029;color:#cfe3df;padding:clamp(2rem,4vw,3rem) 0 1.4rem;margin-top:clamp(2rem,5vw,3.4rem)}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr repeat(3,1fr)}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.42rem;font-size:.86rem}
+.site-footer a{color:#cfe3df;transition:color .2s}
+.site-footer a:hover{color:#7fe0cf}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#9bbdb6;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast & back-top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);
+  background:#123029;color:#fff;padding:.68rem 1.2rem;border-radius:10px;
+  font-size:.86rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--white);color:var(--brand-dark);
+  box-shadow:var(--shadow);cursor:pointer;font-size:1.05rem;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1023px){
+  .hero-grid,.split,.cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .nav-toggle{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.6rem .9rem;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.1rem}
+  .nav a{padding:.7rem .8rem;border-radius:8px;font-size:.95rem}
+  .header-inner{position:relative}
+  .hero-stats{gap:1.1rem}
+  .card-media{aspect-ratio:16/9}
+  .footer-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="随便侵饭npc无法反抗的世界 首页">
+      <span class="logo-mark" aria-hidden="true">侵</span>
+      <span>随便侵饭npc无法反抗的世界</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单 ☰</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#world" data-nav>世界概览</a></li>
+        <li><a href="#scenes" data-nav>互动场景</a></li>
+        <li><a href="#npc" data-nav>NPC 解析</a></li>
+        <li><a href="#how" data-nav>体验路径</a></li>
+        <li><a href="#community" data-nav>创客社区</a></li>
+        <li><a href="#faq" data-nav>常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag"><i aria-hidden="true"></i>沉浸式角色结伴沙盒 · 2026 冬季版本</span>
+        <h1>走进<em>随便侵饭npc无法反抗的世界</em>，让每一次对话都成为新的分支</h1>
+        <p class="hero-lead">
+          在这里，NPC 不再只是站在原地说一句预设台词。他们拥有偏向、记忆与情绪曲线，会因为你的靠近、馈赠与挑衅给出不同的回应。
+          随便侵饭npc无法反抗的世界把「自由互动」四个字拆解成可触摸的细节：一条雨夜街巷、一间半关门的杂货铺、一场突如其来的争执，
+          都可能把你推向完全不同的叙事走向。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scenes">浏览互动场景</a>
+          <a class="btn btn-ghost" href="#how">了解体验路径</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>680+</b><span>可自由互动的 NPC 角色</span></div>
+          <div class="stat"><b>24</b><span>主题街区与世界切片</span></div>
+          <div class="stat"><b>3.6 万</b><span>玩家共创剧情分支</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=960&q=70"
+             width="960" height="720" fetchpriority="high"
+             alt="随便侵饭npc无法反抗的世界 中的雨夜街区夜景，NPC 站在路灯下等待互动">
+        <figcaption class="hero-badge">
+          <span>本周活跃世界</span>
+          雨夜 · 旧城区 07 号街
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 世界概览 -->
+  <section id="world" class="bg-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">World Overview</span>
+        <h2>随便侵饭npc无法反抗的世界是什么样的体验</h2>
+        <p>
+          与其把它理解成一款固定的剧情游戏，不如把它看作一个持续运行的社区沙盒。世界的骨架由地图、行为规则与记忆系统构成，
+          而血肉来自玩家每次进入时选择的态度：观察、结伴、交易、试探，或者干脆什么都不做，只是坐在长椅上看 NPC 自己走完一段一天。
+        </p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>四条设计原则，撑起整个自由互动体验</h3>
+          <p>
+            我们坚持让「随便侵饭npc无法反抗的世界」里的每一次相遇都有代价与回声。NPC 记得你上周给过他一份热食，
+            也记得你曾在人群中大声打断他。这种持续累积的关系值，是沉浸式角色结伴沙盒最核心的乐趣来源。
+          </p>
+          <ul class="feature-list">
+            <li><b>态度先于台词</b><span>每个 NPC 先判断你的距离、语气与随身物品，再决定回应的温度。</span></li>
+            <li><b>记忆可回溯</b><span>关系记录以时间轴形式保存，跨场景依然生效，不会因退出而清零。</span></li>
+            <li><b>分支不封路</b><span>任何选择都保留回头路，错过的剧情会以传闻、纸条或他人的转述重新出现。</span></li>
+            <li><b>共创可署名</b><span>玩家提交的场景与角色经过审核后进入公共世界，作者名字会留在图鉴里。</span></li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70"
+             width="900" height="675" loading="lazy"
+             alt="NPC自由互动模拟世界 中的街角咖啡馆，角色在窗边进行对话">
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动场景 -->
+  <section id="scenes">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Interactive Scenes</span>
+        <h2>可进入的互动场景：十二个正在运行的街区切片</h2>
+        <p>
+          每个场景都独立维护一套气候、时间与人群密度参数。你可以按主题筛选，也可以用关键词快速检索场景名、NPC 名字或关键词条，
+          列表会在输入时实时过滤，帮助你更快找到想体验的那一处。
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="按主题筛选场景">
+          <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="urban" aria-pressed="false">城市街区</button>
+          <button class="chip" data-filter="nature" aria-pressed="false">自然与荒野</button>
+          <button class="chip" data-filter="indoor" aria-pressed="false">室内空间</button>
+          <button class="chip" data-filter="story" aria-pressed="false">剧情密集</button>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <input type="search" id="sceneSearch" placeholder="搜索场景、NPC 或关键词条" aria-label="搜索场景">
+        </label>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite">正在显示 6 个场景</p>
+
+      <div class="grid" id="sceneGrid" style="grid-template-columns:repeat(auto-fill,minmax(310px,1fr))">
+        <article class="card" data-cat="urban" data-keywords="雨夜 旧城区 路灯 巡检员 小巷">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="随便侵饭npc无法反抗的世界 雨夜旧城区街区，NPC 巡检员站在路灯下">
+            <span class="card-tag">城市街区</span>
+          </div>
+          <div class="card-body">
+            <h3>雨夜 · 旧城区 07 号街</h3>
+            <p>路面反光、排水口轻微涌动。NPC 巡检员会优先关注你的衣着是否被雨打湿，多聊几句他能记住你带伞没有。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：14</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="126" aria-pressed="false">♡ <span>126</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="indoor" data-keywords="杂货铺 半关门 老板娘 记账 货架">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="NPC自由互动模拟世界 中的半关门杂货铺，老板娘在货架前整理商品">
+            <span class="card-tag">室内空间</span>
+          </div>
+          <div class="card-body">
+            <h3>半关门的杂货铺</h3>
+            <p>卷帘只放下半截，老板正在对账。你可以帮她抄两行数字换取一句闲聊，也可以沉默地站一会儿，看她自己把话说完。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：6</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="88" aria-pressed="false">♡ <span>88</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="nature" data-keywords="林间 营地 篝火 守夜人 星图">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="沉浸式角色结伴沙盒 中的林间营地，守夜人坐在篝火旁">
+            <span class="card-tag">自然与荒野</span>
+          </div>
+          <div class="card-body">
+            <h3>林间营地与守夜人</h3>
+            <p>火堆的亮度会随时间衰减，靠近它的人越多，守夜人讲的故事越长。贡献一根干柴，他会把你的名字写进当晚的星图备注。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：9</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="154" aria-pressed="false">♡ <span>154</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="story" data-keywords="争执 广场 旁听 调解 传闻">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="随便侵饭npc无法反抗的世界 中的广场争执场景，NPC 围成半圆旁听">
+            <span class="card-tag">剧情密集</span>
+          </div>
+          <div class="card-body">
+            <h3>广场上的那场争执</h3>
+            <p>两个人吵到一半突然停住，围观者各自持不同立场。你可以选择旁听、拉架或悄悄走开，三种选择都会生成不同的传闻版本。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：21</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="203" aria-pressed="false">♡ <span>203</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="indoor" data-keywords="图书馆 借阅 管理员 安静 档案">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="NPC自由互动模拟世界 中的图书馆阅览区，管理员在书架间穿梭">
+            <span class="card-tag">室内空间</span>
+          </div>
+          <div class="card-body">
+            <h3>闭馆前的图书馆</h3>
+            <p>管理员对安静有极高要求，但对还书的人格外宽容。把书归位到正确的架子，会解锁一段平时听不到的旧档案口述。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：5</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="62" aria-pressed="false">♡ <span>62</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="urban" data-keywords="码头 夜班 搬运 潮水 货物">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=70" width="700" height="438" loading="lazy" alt="沉浸式角色结伴沙盒 中的码头夜班场景，NPC 搬运工在潮水边休息">
+            <span class="card-tag">城市街区</span>
+          </div>
+          <div class="card-body">
+            <h3>码头夜班与潮水记录</h3>
+            <p>搬运工们按潮位休息，涨潮时话最少，退潮时愿意分你半块干粮。记住他们报出的时间，能推算出下一次开工的钟点。</p>
+            <div class="card-meta">
+              <span>活跃 NPC：11</span>
+              <div class="card-actions">
+                <button class="act js-like" data-count="97" aria-pressed="false">♡ <span>97</span></button>
+                <button class="act js-save" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState">没有找到匹配的场景，换个关键词试试，比如「雨夜」「营地」或「争执」。</div>
+    </div>
+  </section>
+
+  <!-- NPC 解析 -->
+  <section id="npc" class="bg-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">NPC Anatomy</span>
+        <h2>NPC 不是木桩：三层结构让互动变得可信</h2>
+        <p>
+          在随便侵饭npc无法反抗的世界里，每个 NPC 都由三份数据构成，分别决定「他是谁」「他此刻怎么想」「他以后记得什么」。
+          理解这三层，就等于拿到了自由互动的说明书。
+        </p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">01</div>
+          <h3>身份层：稳定的性格底色</h3>
+          <p>包括职业、说话习惯、对陌生人默认可接受的物理距离。它不会因为一次互动就翻转，是你在反复接触中能依赖的那部分。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">02</div>
+          <h3>情绪层：随场景浮动的变量</h3>
+          <p>天气、时间、周围有没有认识的人，都会影响当下的回应方式。同一句问候，在清晨与深夜可能得到完全不同的两个答案。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">03</div>
+          <h3>记忆层：跨场景生效的账本</h3>
+          <p>记录你做过的事、给过的东西、说过的话，并在合适时机以回忆或试探的形式回来。记忆层是沉浸感最厚的一层。</p>
+        </div>
+        <div class="step">
+          <div class="step-no">04</div>
+          <h3>关系层：结果如何被看见</h3>
+          <p>关系变化不会直接抛出数字，而是通过态度、称呼、是否愿意带你进入更深场景来体现，让反馈自然而不生硬。</p>
+        </div>
+      </div>
+      <p style="margin-top:1.6rem;color:var(--ink-soft);max-width:70ch;">
+        许多玩家第一次发现规则时都很意外：在「随便侵饭npc无法反抗的世界」里，最有效的推进方式往往不是反复逼近，而是先给出一个对方能接受的小小善意。
+        这种设计让 NPC自由互动模拟世界 的乐趣从「试探边界」转向了「建立关系」，也让每一个街区都值得多待一会儿。
+      </p>
+    </div>
+  </section>
+
+  <!-- 体验路径 -->
+  <section id="how">
+    <div class="container">
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" width="900" height="675" loading="lazy"
+             alt="玩家围坐一起体验 随便侵饭npc无法反抗的世界，讨论角色互动方案">
+        <div>
+          <span class="kicker">Getting Started</span>
+          <h2>第一次进入的三十分钟路线</h2>
+          <p>
+            不必一上来就追求复杂的分支收集。建议把第一次体验当作「认地方」：选一个街区，绕着走一圈，记下三两个愿意跟你搭话的 NPC，
+            然后再决定要不要多聊几句。
+          </p>
+          <ol style="padding-left:1.2rem;color:var(--ink-soft);font-size:.94rem;">
+            <li>选择一个室内场景，光线稳定、干扰较少，更容易观察 NPC 的小动作。</li>
+            <li>打开关系记录页，确认初始状态，再决定第一句话的语气。</li>
+            <li>尝试一次不说话的靠近，观察距离变化与对方反应，这是最安全的试探。</li>
+            <li>完成一次小任务，比如归还物品或传递口信，解锁后续对话入口。</li>
+            <li>留一份笔记，写下你希望这个街区继续发展的方向，它会出现在社区讨论区。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区与评论 -->
+  <section id="community" class="bg-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Community</span>
+        <h2>创客社区：让世界因玩家的一句话而改变</h2>
+        <p>
+          每周都有新的场景与角色由玩家提交、修改并署名。下面的讨论来自社区公开板块，你可以展开更多评论，
+          也可以复制本页链接分享给同样喜欢沉浸式角色结伴沙盒的朋友。
+        </p>
+      </div>
+
+      <div class="comments" id="comments">
+        <div class="comment">
+          <div class="avatar" aria-hidden="true">林</div>
+          <div class="comment-body">
+            <div class="comment-head"><b>林间记录员</b><time datetime="2026-11-28">2026-11-28</time></div>
+            <p>雨夜街区的巡检员在第三次见面后主动递了伞，之前两次我都空手而来。记忆层的表现很自然，不会让人觉得是在刷数值。</p>
+            <div class="comment-tools"><button class="act js-like" data-count="34" aria-pressed="false">♡ <span>34</span></button></div>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar" aria-hidden="true">陈</div>
+          <div class="comment-body">
+            <div class="comment-head"><b>陈叙白</b><time datetime="2026-11-30">2026-11-30</time></div>
+            <p>杂货铺那条线我整理了完整时间表，老板娘在下午四点后会明显更愿意说话。准备整理成图鉴补给包发到社区。</p>
+            <div class="comment-tools"><button class="act js-like" data-count="21" aria-pressed="false">♡ <span>21</span></button></div>
+          </div>
+        </div>
+        <div class="comment hidden-comment">
+          <div class="avatar" aria-hidden="true">J</div>
+          <div class="comment-body">
+            <div class="comment-head"><b>旧街七号</b><time datetime="2026-12-01">2026-12-01</time></div>
+            <p>广场争执的三种选择我都试过了，旁听之后出现的传闻版本明显更碎，但线索最多，适合想深挖背景的人。</p>
+            <div class="comment-tools"><button class="act js-like" data-count="19" aria-pressed="false">♡ <span>19</span></button></div>
+          </div>
+        </div>
+        <div class="comment hidden-comment">
+          <div class="avatar" aria-hidden="true">苏</div>
+          <div class="comment-body">
+            <div class="comment-head"><b>苏小满</b><time datetime="2026-12-02">2026-12-02</time></div>
+            <p>码头夜班很适合做新手引导，节奏慢、压力小。搬运工讲潮位的那段台词写得很像真话，我反复听了三遍。</p>
+            <div class="comment-tools"><button class="act js-like" data-count="15" aria-pressed="false">♡ <span>15</span></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="more-comments">
+        <button class="btn btn-ghost" id="moreComments" aria-expanded="false">展开更多评论</button>
+        <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题：关于随便侵饭npc无法反抗的世界</h2>
+        <p>以下问题来自社区反馈中最常出现的几类，点击标题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">这个世界的 NPC 真的会「记住」我做过的事吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>是的。记忆层会以时间轴方式保存互动结果，跨场景依然生效。记录内容包含你给过的物品、说过的话以及停留时长，但不会暴露后台数值，反馈通过态度与称呼变化体现。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果我做出了不太合适的选择，剧情会直接锁死吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不会。分支设计遵循不封路的原则，任何选择都保留回头路。错过的内容会以传闻、纸条或他人转述的形式重新出现，你仍然有机会补上。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">我提交的场景和角色会怎样处理？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>提交后进入审核队列，通过后进入公共世界并在图鉴中显示作者署名。你可以随时撤回自己提交的内容，已生成的互动记录会保留一个周期的宽限期供整理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">手机端体验会不会比桌面端差很多？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>界面与地图均采用响应式布局，移动端会优先保留对话与关系记录这两块核心区域，场景缩略图自动降级清晰度以节省流量，操作节奏保持一致。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">新手应该从哪条街区开始？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>推荐从码头夜班或闭馆前的图书馆开始。前者节奏慢、NPC 态度宽松，后者干扰少、便于观察微表情与动作细节，两者都适合建立最初的互动信心。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 style="color:#fff;margin-bottom:.5rem">订阅每周街区简报</h2>
+          <p>新场景上线、NPC 关系更新与社区共创指南，每周一封，随时退订。沉浸式角色结伴沙盒的动向，第一时间送到你的收件箱。</p>
+        </div>
+        <form class="cta-form" id="subscribeForm" novalidate>
+          <input type="email" id="emailInput" placeholder="请输入邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>随便侵饭npc无法反抗的世界</h4>
+        <p style="font-size:.86rem;color:#a9cbc4;max-width:34em;">
+          一个以 NPC 自由互动为核心的沉浸式沙盒世界。我们相信好的互动来自被认真对待的角色，
+          而不是被反复试探的边界。欢迎把你的观察与创作带进社区。
+        </p>
+      </div>
+      <div>
+        <h4>探索世界</h4>
+        <ul>
+          <li><a href="#world">世界概览</a></li>
+          <li><a href="#scenes">互动场景</a></li>
+          <li><a href="#npc">NPC 解析</a></li>
+          <li><a href="#how">体验路径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区与支持</h4>
+        <ul>
+          <li><a href="#community">创客社区</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到页首</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容关键词</h4>
+        <ul>
+          <li>NPC自由互动模拟世界</li>
+          <li>沉浸式角色结伴沙盒</li>
+          <li>自由互动场景与关系记忆</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 随便侵饭npc无法反抗的世界 · 内容为世界观设定展示</span>
+      <span>更新于 2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"随便侵饭npc无法反抗的世界",
+  "alternateName":"NPC自由互动模拟世界",
+  "url":"https://example.com/",
+  "description":"随便侵饭npc无法反抗的世界：一款以NPC自由互动为核心的角色结伴沙盒，包含沉浸式世界地图、自主行为NPC、剧情分支与玩家共创内容。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"随便侵饭npc无法反抗的世界"}
+}
+</script>
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('primaryNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=[].slice.call(document.querySelectorAll('[data-nav]'));
+  var targets=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function syncActive(){
+    var y=window.scrollY+140, idx=-1;
+    targets.forEach(function(t,i){ if(t && t.offsetTop<=y) idx=i; });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll',syncActive,{passive:true});
+  syncActive();
+
+  /* 场景筛选 + 搜索 */
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('#sceneGrid .card'));
+  var searchInput=document.getElementById('sceneSearch');
+  var resultCount=document.getElementById('resultCount');
+  var emptyState=document.getElementById('emptyState');
+  var currentFilter='all';
+
+  function applyFilters(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var kw=(card.getAttribute('data-keywords')||'').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var matchCat=(currentFilter==='all'||cat===currentFilter);
+      var matchQ=(!q || text.indexOf(q)>-1 || kw.indexOf(q)>-1);
+      var show=matchCat&&matchQ;
+      card.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    resultCount.textContent='正在显示 '+shown+' 个场景';
+    emptyState.classList.toggle('show',shown===0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      currentFilter=chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener('input',applyFilters);
+  applyFilters();
+
+  /* 点赞 */
+  function bindLike(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var n=parseInt(btn.getAttribute('data-count'),10)||0;
+      var liked=btn.getAttribute('aria-pressed')==='true';
+      if(liked){
+        n-=1;
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.firstChild.nodeValue='♡ ';
+      }else{
+        n+=1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.firstChild.nodeValue='♥ ';
+        toast('已点赞，感谢你的反馈');
+      }
+      btn.setAttribute('data-count',n);
+      if(span) span.textContent=n;
+    });
+  }
+  [].slice.call(document.querySelectorAll('.js-like')).forEach(bindLike);
+
+  /* 收藏 */
+  [].slice.call(document.querySelectorAll('.js-save')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.getAttribute('aria-pressed')==='true';
+      if(saved){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('saved');
+        btn.textContent='收藏';
+        toast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('saved');
+        btn.textContent='已收藏';
+        toast('已加入收藏夹');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  [].slice.call(document.querySelectorAll('.faq-item')).forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 展开更多评论 */
+  var moreBtn=document.getElementById('moreComments');
+  moreBtn.addEventListener('click',function(){
+    var hidden=[].slice.call(document.querySelectorAll('.hidden-comment'));
+    var expanded=moreBtn.getAttribute('aria-expanded')==='true';
+    hidden.forEach(function(c){ c.style.display=expanded?'none':'flex'; });
+    moreBtn.setAttribute('aria-expanded',expanded?'false':'true');
+    moreBtn.textContent=expanded?'展开更多评论':'收起评论';
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url; document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy'); toast('链接已复制到剪贴板');}
+      catch(e){toast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 订阅表单 */
+  var form=document.getElementById('subscribeForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var input=document.getElementById('emailInput');
+    var v=(input.value||'').trim();
+    if(!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      toast('请输入有效的邮箱地址');
+      input.focus();
+      return;
+    }
+    toast('订阅成功，简报将发送至 '+v);
+    form.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
